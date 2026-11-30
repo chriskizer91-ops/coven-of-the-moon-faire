@@ -1,6 +1,6 @@
 # Coven of the Moon Faire: the board
 
-Last updated: November 30, 2026, 12:45, by the hub.
+Last updated: November 30, 2026, 17:41, by the hub.
 
 **Only the hub changes this board.** A job conversation writes only its own slip, `docs/slips/<name>.md`, on its own
 branch `job/<name>`. The rules are in `CLAUDE.md`.
@@ -91,10 +91,43 @@ ceiling was 1.5; nothing is shrunk without Chris's word).
 | `fight-camera` | `job/fight-camera` | **In `main` since November 26, 04:50 (`c5235d5`).** Three camera beats to a move; giants loom; the ground has no edge; numbers keep apart | `docs/slips/fight-camera.md` |
 | `fights-tune` | `job/fights-tune` | **In `main` since November 26, 06:05 (`bc187d6`).** A meeting about every 75 m; the Forge-Spark 0.75 m, the Wickstoat 0.80 m | `docs/slips/fights-tune.md` |
 | `leader` | `job/leader` | **In `main` since November 30, 12:40 (`f1bef69`).** "Who leads" at the top of the menu's Coven tab: any of the four walks, kept in the save and carried from page to page; each witch's feet keep to the ground | `docs/slips/leader.md` |
+| `tidy` | `job/tidy` | **In `main` since November 30, 17:41 (`701014b`).** Kore and Europa wear their cloth on the land; Noctara's unused model out; no old Envoi line when a foe stops; the lab pages give a fight's own reward; the nine big fights replayed, all won | `docs/slips/tidy.md` |
 | `last-foe` | `job/last-foe` | **In `main` since November 25, 23:10 (`c644a0f`).** The fire's own model in both forms; the card with four strengths; the knight found, not built | `docs/slips/last-foe.md` |
 
 When each has "Report for the hub" at the top of its slip: review it, bring it in, run the checks its files touch,
 send Chris a set of builds.
+
+### Newest (November 30, 17:41)
+
+- **`tidy` is in `main` (`701014b`).** Five items:
+  - **Kore's cloth on the land (Chris asked on November 30: "why isn't the jester witch wearing her cloaks").** Her
+    veil, shawl, kerchiefs and skirts sit in her model's second group (`fx`), which a fight puts on screen and the land
+    never did. `game/witches/walkers.js` now brings `fx` in and out with her body. Europa, made from the same kit, was
+    missing 4 small sheets and has them too. Io and Callisto keep nothing outside their body. At "lightest": Kore
+    2,410 more triangles drawn, Europa 560; the cloth was already worked out each frame.
+  - `noctara.js` is out of all nine pages that loaded it, deleted, and its line is out of `assets/INDEX.csv`. Old
+    Envoi's `'finale'` fight in `fights.js`, the only thing that made her, went with it. Its rules and sums in
+    `rules.js` and `sim.js` stay (`battle-balance.mjs` uses them).
+  - "Sol knows that stance." no longer shows when a foe stops (the knight of light, the fire's first form):
+    `recognize()` and `learnStoop()` in `game/battle/screen.js` run only when the fight's data gives their lines.
+  - The three lab pages give a fight the same reward as the zone pages (they gave 1.5 to 2.5 times as much).
+  - **The nine big fights, each played to its end on its own zone page, all won, 0 page errors** (the expert
+    self-playing coven; one run each, so not win rates): great wraith (level 5), the three road stones and the night
+    at the node (zone 2), the knight of light (15), the great bramble (16), and the fire's two forms at Easy with a
+    level-20 coven. The smallest witch stood 158 px at 1280x720 (the camera's floor is 150). New check:
+    `tools/big-fights-test.py` (13, 15, 9 and 29 minutes for zones 1 to 4; in `tools/hub/all-checks.sh` as
+    `big-fights-N`, not in `all`).
+- **Its checks on the final pages:** `big-fights-test` 18 good; `zone-test` 28, 21, 25, 19; `story-test` 61, 64, 76;
+  `journey-test` whole 63; `encounter-test --quick` zone 1: 36; the lab's frame check 276; `leader-test --quick` 51.
+  All 0 failed.
+- **Page sizes:** zone 1 89.0 MB, zone 2 80.9, zone 3 90.1, zone 4 81.9, the fights lab 23.4.
+- **Not checked:** how the veil moves and the frame rate with it drawn (only Chris's laptop can); Kore pictured just
+  after a fight or a landing (the kit lays the cloth fresh after any jump over 1 m: read in the code); a lab fight
+  played to its end card; `battle.html` and the two creature labs were not built again.
+- **Seen, not put right:** in the picture taken the moment Europa is swapped in, her trousers are plain pink, not
+  patchwork (before the fix too). Likely her painted cloth not yet loaded at that moment. To look at.
+- **No job is out.** What is left is Chris's calls (`docs/questions.md`): E1 the last fight's helpers (the zone 4
+  long check still plays it at level 16 and loses), E10 the knight, F1 the other three drawn on the land, B1.
 
 ### Newest (November 30, 12:45)
 

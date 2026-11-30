@@ -47,6 +47,8 @@ for c in "$@"; do
     # who leads (the leader job's check): the quick run, one fight. leader-test-whole plays a fight with each of the four (about an hour)
     leader-test) run $c python3 tools/leader-test.py builds --quick ;;
     leader-test-whole) run $c python3 tools/leader-test.py builds ;;
+    # each big story fight played to its end on its own zone page (the tidy job's check; 9 to 29 minutes a zone; not in `all`)
+    big-fights-*) z=${c#big-fights-}; run $c python3 tools/big-fights-test.py builds/zone-$z.html $L/big-fights-$z ;;
     faire-test) run $c python3 tools/faire-test.py builds/faire-ending.html ;;
     townsfolk-test) run $c python3 tools/townsfolk-test.py builds/townsfolk-lineup.html ;;
     *) echo "$(date +%H:%M) $c: no such check" >> $L/summary.txt ;;

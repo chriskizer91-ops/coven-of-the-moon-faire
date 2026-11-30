@@ -13,6 +13,15 @@ hub made so the work could go on, as Chris asked on November 18. He can change a
 The full older record stays in the old repos and is not copied here:
 `envoi-on-the-longest-night` `docs/project-notes/decisions.md` and `moon-faire` `docs/project-notes/decisions.md`.
 
+## November 30, 2026, 17:41: Kore wears her veil and shawl on the land
+
+- **Chris asked:** "Do you know why the jester witch isn't wearing her cloaks". The cause: her cloth is a second part
+  of her model that a fight showed and the land never did. Put right in `job/tidy`, in `main` (`701014b`). Europa had the
+  same fault in a small way and is put right too.
+- **Hub's call:** Noctara's model is deleted from this repo, with its line in `assets/INDEX.csv`: nothing has worn
+  it since the fire took Moon Faire's final boss (November 25). It can be copied in again from Envoi if wanted.
+- The nine big fights were played again on the joined game and all were won, the fire at Easy with a level-20 coven.
+
 ## November 30, 2026, 12:45: any of the four witches can lead
 
 - **Chris, November 25 (built now):** "all four witches from the beginning, any of them can lead, so there has to be
