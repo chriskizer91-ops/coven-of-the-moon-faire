@@ -30,8 +30,9 @@
     const so = slotOf(cur), D = Z[so.zone], s = so.s, w = D.where.find((x) => s.met.indexOf(x.id) >= 0) || D.where[0];
     const L = o.level || Math.max(D.levels[0] + 1, s.from || 1);
     busy = true; $('lab').style.display = 'none'; let r = null;
+    // tidy: the zone's reward scaled with how often meetings come (CovenDraw.reward), as the zone pages give it (was D.reward)
     try { r = await window.CovenBattle.start({ partyLevel: L, flags: { envoi: L > 10 }, herbs: { moonpetal: 3, lavender: 3, mugwort: 3, emberLily: 3, nightrose: 3 }, auto: o.auto || undefined,
-      arena: D.arenas[0].id, foes: s.pack.slice(), foeLevel: [Math.max(D.levels[0], L - 1), Math.min(D.levels[1], L + 1)], reward: D.reward * (s.worth || 1) * DRAW.meanBase(w, D.band) / DRAW.base(s.pack, D.band), words: FW.slots }); }
+      arena: D.arenas[0].id, foes: s.pack.slice(), foeLevel: [Math.max(D.levels[0], L - 1), Math.min(D.levels[1], L + 1)], reward: DRAW.reward(D) * (s.worth || 1) * DRAW.meanBase(w, D.band) / DRAW.base(s.pack, D.band), words: FW.slots }); }
     catch (e) { console.error(e); $('last').textContent = W.noStart; window.__labErr = String(e && e.stack || e); }
     $('lab').style.display = ''; busy = false;
     if (r) $('last').textContent = W.names[cur] + ': ' + W.results[r.result];

@@ -4,7 +4,7 @@
 // and in the last band, now and then, the Bramble Colossus) at levels in the band's range and play on the band's painting. The party comes in as it stands: its level, HP, MP and the story's
 // flags, with one of each herb it carries to use (the menu shows how many it carries). GameFights.config(kind, party,
 // opts) -> the cfg for BattleScreen.start, without `game` (the game adds it).
-//   kind: 'first' | 'wild' | 'greatWraith' | 'dawnroost' | 'halcyon' | 'finale'
+//   kind: 'first' | 'wild' | 'greatWraith' | 'dawnroost' | 'halcyon' | 'story' (Coven (tidy): 'finale' taken out)
 //   party: { level, xp, hp: { io, sol }, mp, herbs, flags, items } (hp and mp null mean full; items: the keepsakes found
 //            and who wears each, keepsakes.js)
 //   opts: { band, scene, seen, pack } for a wild fight (seen: the band's wild fights so far; pack: a set pack, for tests)
@@ -49,7 +49,7 @@
     bramble: bram(1.9, 1.0, 1.6, 1.9), brambleAmbush: bram(1.6, 1.0, 1.7, 1.9), brambleTowering: bram(2.3, 1.1, 1.4, 2.2), brambleAncient: bram(2.7, 1.5, 2.1, 2.9),
     greatWraith: { kind: 'wraith', shadow: 1.9, tall: 7.4, yawBias: 0, glow: [3.6, 0xffa24a], reach: 1.6, near: 3.6, fxScale: 2.8, lights: true },
     halcyon: { kind: 'halcyon', shadow: 0.62, tall: 2.11, yawBias: 0, glow: [1.4, 0x6f9cff], appearColor: [0.45, 0.55, 0.95], stop: 0.95 },
-    noctara: { kind: 'noctara', shadow: 0.8, tall: 2.5, yawBias: 0, glow: [1.7, 0x8a5cff], appearColor: [0.65, 0.5, 1], downAct: 'none' },
+    // Coven (tidy): Noctara's look is gone with her model (old Envoi's finale; nothing in this game draws her)
     // the Bramble Colossus: about 8 m tall and 11 m across; the heroes stop well short of its mound, and the camera frames
     // it by its width
     colossus: { kind: 'colossus', tall: 7.8, reach: 3.2, shadow: 3.6, halfW: 5.4, yawBias: 0, glow: [3.8, 0xff3d8a], appearColor: [0.95, 0.35, 0.5], fxScale: 2.2 },
@@ -109,7 +109,6 @@
     if (VARIANT[id]) return makeBramble({ variant: VARIANT[id], level });
     if (id === 'colossus') return makeBrambleColossus({ level });
     if (id === 'halcyon') return makeHalcyon({});
-    if (id === 'noctara') return makeNoctara({});
     throw new Error('no foe ' + id);
   }
   // the party as the engine takes it: each hero's level, HP and MP as they stand, and what the keepsakes she wears add
@@ -314,32 +313,8 @@
         },
       });
     }
-    if (kind === 'finale') {
-      const c = base('dead-moonwell', P);
-      c.heroes[0].home = [560, 762]; c.heroes[1].home = [630, 812]; c.slots = [[750, 690], [828, 642]];
-      if (arena) inArena(c, ARENA_OF.finale, ARENA_AT.finale, opts);
-      c.foeLook = Object.assign({}, FOE_LOOK, { halcyon: Object.assign({}, FOE_LOOK.halcyon, { downAct: 'kneel', downNote: 'Halcyon falls to one knee on her planted blade, and stays there.' }) });
-      return Object.assign(c, {
-        fight: () => { const f = S.FIGHTS.finale.setup(P.level); return Object.assign(f, { party: partyOf(P), flags: flagsOf(P, f.flags), ...bagOf(P) }); },
-        finale: true,
-        introMsg: 'The dead Moonwell gives no light at all, and the moon is going out.',
-        introAfter: 'Noctara the Starless waits at the well, and Halcyon stands at her side.',
-        attackText: () => 'The longest night begins!',
-        endingLines: [
-          'Noctara staggers. Io takes out the last of her letters.',
-          'Envoi’s last strike is the real sending: the letters burn for good, and their light rises.',
-          'The stars come back.',
-          'Noctara is not killed. She becomes night, and there are stars in it.',
-          'Halcyon’s blade warms. She goes home, a pale moth rising.',
-          'The longest night is over.',
-        ],
-        endTitles: { win: 'The longest night ends' },
-        endTexts: {
-          win: 'The stars are back. Io’s letters are sent at last, Noctara is night with stars in it, and Halcyon has gone home.',
-          lose: 'The party falls before the dead Moonwell. They wake at the last rest with everything they had, and the night waits. The cold deepens every turn: strike hard and early, and keep Envoi’s ward and Lunara for Void Sphere.',
-        },
-      });
-    }
+    // Coven (tidy): old Envoi's finale (Noctara and Halcyon at the dead Moonwell) is gone: no page asks for it, and
+    // its foe's model is no longer loaded. This game's last fight is the fire's (zone 4's gate, a 'story' fight)
     throw new Error('no fight ' + kind);
   }
   // the Bramble Colossus, the last band's great wild foe: always alone, rooted (the party can always flee), and worth three

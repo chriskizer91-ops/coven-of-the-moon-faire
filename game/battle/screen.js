@@ -2839,7 +2839,10 @@
       await wait(0.4); clock.scale = 1; clock.slowT = 0;
       for (const h of heroes) { h.m.guard(false); }
       FX.shield(false);
-      if (!S.known) await recognize();
+      // Coven (tidy): Sol's recognizing ("Sol knows that stance.") only when the fight's own data gives its lines (old
+      // Envoi's Halcyon fight did). This game's fights that end by their foe stopping (the knight of light, the fire's
+      // first form) give none, and showed old Envoi's words here. Was: if (!S.known) await recognize();
+      if (!S.known && cfg.knowLines) await recognize();
       UI.cinematic(true); faceTo(f, { pos: centerOf(heroes.map((h) => h.pos)) });
       shotAt(f.pos, 1.3, 2);
       if (L[0]) { UI.msg(L[0], true); await wait(3.0); }
@@ -2847,7 +2850,8 @@
       if (L[1]) UI.msg(L[1], true);
       await until(() => !f.m.busy); f.out = true; mark('retreat');
       await wait(1.2); UI.hideMsg(); UI.hideEnemy();
-      await learnStoop(mark);
+      // Coven (tidy): Sol learns Kestrel Stoop only when the fight's data gives its lines (was: await learnStoop(mark);)
+      if (cfg.stoopLines) await learnStoop(mark);
       UI.cinematic(false);
     }
     // the party falls: Sol drags herself up and stands over Io, and Halcyon sees her old squire and leaves (lore answer 2)
@@ -2857,7 +2861,8 @@
       for (const h of heroes) { h.m.guard(false); if (h.m.action !== 'kneel') h.m.play('kneel', true); }
       FX.shield(false); UI.cinematic(true); UI.vignette(0.45);
       await wait(1.6); clock.scale = 1; clock.slowT = 0;
-      if (!S.known) await recognize();
+      // Coven (tidy): as in retreatEnding, only with the fight's own lines (was: if (!S.known) await recognize();)
+      if (!S.known && cfg.knowLines) await recognize();
       UI.cinematic(true); UI.vignette(0.45);
       // she walks toward Io, blade low
       shotBoth(i.pos, f.pos, 1, 1.6);
