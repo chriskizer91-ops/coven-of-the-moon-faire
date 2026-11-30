@@ -87,6 +87,22 @@ kept. Each of these is yours to change.
 | E10 | **The knight.** The only finished knight in your four games is the new Halcyon in Envoi (the base doll in the paladin outfit, about 50,000 triangles, a glow, motions borrowed from Io). Aethermoor M7 has no knight of light | The knight still wears the old stand-in | Bring the new Halcyon in (about half a day; about 6 MB more on zone 3's page, which has 4.8 MB of room: something else would have to give) or tell me where the one you mean is being built |
 | E11 | **The fight camera: cut or glide, and how long it stays close** | It cuts in on whoever begins a move (0.9 s), shows the hit (0.8 s), then backs out. A cut, not a glide: a fast glide swings through whoever stands between | A glide (one switch, `FRAMING.cuts.into` in `game/battle/screen.js`); longer or shorter holds (two numbers beside it) |
 
+### F. Who leads (new on November 30, from the `leader` job)
+
+You asked for a thing in the menu to change who walks. It is built: "Who leads", four buttons at the top of the
+menu's Coven tab. The one who walked until now was **Io** (I had told you Kore; that was wrong).
+
+| | The call | What the game does now | The other choice |
+|---|---|---|---|
+| F1 | **Are the other three drawn on the land, following the leader?** | No. Only the leader is drawn. The story says "all four are always there", and they are all in every fight | Draw the three walking behind her (a job of its own: three more models on each page, and the frame rate to watch) |
+| F2 | Where the choice sits | At the top of the Coven tab in the menu | Its own tab, or a button on the land |
+| F3 | What each button shows | Her colour, her initial, her name, what she is | A small portrait of each |
+| F4 | Who leads in a new game | Io | Whoever led in the game being played |
+| F5 | After choosing | The menu stays open and says "Kore leads now." | The menu closes |
+| F6 | Kore's and Europa's steps | Quick and small, about 3 a second, so their feet do not slide. Io's run plays a little slower for the same reason | Slower steps that slide a little |
+| F7 | **Lines said to Io by name** while another witch leads (Nettie, Hilde, Marta, the Grey Hat, Halcyon; the clearest is Marta's "Io? Little Io? Look at you. You've got her walk.") | Unchanged. The same recording plays whoever leads, as the story brief says | Leave them (all four are there, only not drawn); or F1, which makes them fit |
+| F8 | The row's words ("Who leads", "Leading", "Lead", "Kore leads now.") | Stand-ins | Your words |
+
 ## The thirteen questions of November 18 (all answered)
 
 > **Answered, November 18, 2026, afternoon.** Chris said yes to all 13, with changes in his own words on questions 3,

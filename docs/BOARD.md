@@ -1,6 +1,6 @@
 # Coven of the Moon Faire: the board
 
-Last updated: November 26, 2026, 06:10, by the hub.
+Last updated: November 30, 2026, 12:45, by the hub.
 
 **Only the hub changes this board.** A job conversation writes only its own slip, `docs/slips/<name>.md`, on its own
 branch `job/<name>`. The rules are in `CLAUDE.md`.
@@ -90,11 +90,50 @@ ceiling was 1.5; nothing is shrunk without Chris's word).
 | `left-overs` | `job/left-overs` | **In `main` since November 25, 16:50 (`60c8584`).** Every page under 95 MB; flames lean north-east; the bent knees proved put right | `docs/slips/left-overs.md` |
 | `fight-camera` | `job/fight-camera` | **In `main` since November 26, 04:50 (`c5235d5`).** Three camera beats to a move; giants loom; the ground has no edge; numbers keep apart | `docs/slips/fight-camera.md` |
 | `fights-tune` | `job/fights-tune` | **In `main` since November 26, 06:05 (`bc187d6`).** A meeting about every 75 m; the Forge-Spark 0.75 m, the Wickstoat 0.80 m | `docs/slips/fights-tune.md` |
-| `leader` | `job/leader` | **Started 09:40.** A place in the menu to choose which of the four witches walks; kept in the save slot and carried from page to page | `docs/slips/leader.md` |
+| `leader` | `job/leader` | **In `main` since November 30, 12:40 (`f1bef69`).** "Who leads" at the top of the menu's Coven tab: any of the four walks, kept in the save and carried from page to page; each witch's feet keep to the ground | `docs/slips/leader.md` |
 | `last-foe` | `job/last-foe` | **In `main` since November 25, 23:10 (`c644a0f`).** The fire's own model in both forms; the card with four strengths; the knight found, not built | `docs/slips/last-foe.md` |
 
 When each has "Report for the hub" at the top of its slip: review it, bring it in, run the checks its files touch,
 send Chris a set of builds.
+
+### Newest (November 30, 12:45)
+
+- **The week's usage ran out on November 26, about 06:30,** a few minutes before `leader` ended, and came back on
+  November 30 at 09:00. Nothing was lost. The job was woken with a message and finished its checks.
+- **`leader` is in `main` (`f1bef69`).** Chris, November 25: "all four witches from the beginning, any of them can
+  lead, so there has to be a thing in the menu to change who's the walking-around model." Built:
+  - **"Who leads"**, a row of four big buttons at the top of the menu's Coven tab (the smallest is 187x75 px on an
+    upright phone). Click, tap, or arrow keys and Enter. The menu stays open and says "Kore leads now."
+  - The leader is kept in the save (`coven.leader`, a slot key) the moment she is chosen, and holds through a reload,
+    each slot, a flight to the next zone, the front door's Carry on and the Faire ending. A new game starts with Io.
+    A save from before loads with whoever walked in it.
+  - The page builds only the leader's model. A swap puts her exactly where the walker stood (0.000 m), facing the
+    same way; the story, the party and the fights are untouched.
+  - **Found: the one who walked every page was Io** (red hat, wine-red robe), not Kore as the hub had said. Kore is
+    the jester in plum.
+  - **Found and put right: Kore's and Europa's feet slid** at about a quarter of the ground's pace, and they never
+    ran, only walked faster. Each witch now has her own step speeds (`STEP` in `game/witches/walkers.js`).
+  - The other three are still not drawn on the land. That is Chris's call (F1 in `docs/questions.md`).
+- **The job's checks** (pages built from its branch with `main` merged in; 0 page errors): `leader-test` part A 52
+  good (a fight won with each of the four leading), parts B and C 16 good and 1 failed (a slip in the check itself,
+  fixed; part B again 13 good); `menu-test` zone 1 whole 93, zone 2 `--only A` 57; `zone-test` 28, 21, 25, 19;
+  `story-test` zones 2 to 4: 61, 64, **76** (the Warden's two lines now have their recording); `people-test` 134;
+  `journey-test` whole 63; `encounter-test --quick` zone 1: 36. All 0 failed but the one named.
+- **The hub's checks at 75 m** (pages built from `7bd10af`): `encounter-test` zone 1 whole 41 good, zone 3 quick 37,
+  the frame check on the lab page 276, `zone-test` zone 2: 21. All 0 failed. And on the pages before that
+  (`c5235d5`): `battle-test` all 8 fights played to the end, 0 failed (the check the camera job could not finish);
+  `journey-test` 63; zone 4 `zone-test` 19 and `encounter-test --quick` 35; the frame check 278.
+- `tools/hub/all-checks.sh` has `leader-test` (the quick run: one fight, about a quarter of an hour).
+- **Page sizes:** zone 1 89.1 MB, zone 2 81.0, zone 3 90.2, zone 4 82.0, the front door 76 KB.
+- **Not checked, only Chris can:** how the four look in motion, the frame rate, touch, sound, and how long the first
+  swap takes on a phone.
+- **Next, one job at a time:** `tidy` (the nine big fights played again on the joined game; `noctara.js` out of the
+  pages; the "Sol knows that stance." leftover; the lab pages' end card). **Still failing, and Chris's call (E1):**
+  `encounter-test builds/zone-4.html --long-only`, where the self-playing level-16 coven loses to the fire's four
+  helpers.
+- **For the story job or Chris:** with only the leader drawn, some lines are said to Io by name while another witch
+  stands there (the list is in `docs/slips/leader.md`; the clearest is Marta's "Io? Little Io? Look at you. You've
+  got her walk.").
 
 ### Newest (November 26, 06:10)
 
@@ -858,7 +897,7 @@ The hub's plan. Names and order may change.
 | `left-overs` | Bent knees, leaning flames, every page under 95 MB (a sub-agent) | `job/left-overs` | `docs/slips/left-overs.md` | **In `main`, November 25, 16:50** |
 | `fight-camera` | Close-ups in a fight, shots by the foe's size (a sub-agent, Fable 5.2) | `job/fight-camera` | `docs/slips/fight-camera.md` | **In `main`, November 26, 04:50** |
 | `fights-tune` | Foes met more often; the tiniest foes bigger (a sub-agent) | `job/fights-tune` | `docs/slips/fights-tune.md` | **In `main`, November 26, 06:05** |
-| `leader` | Who walks: a choice in the menu (a sub-agent) | `job/leader` | `docs/slips/leader.md` | **Started November 25, 09:40** |
+| `leader` | Who walks: a choice in the menu (a sub-agent) | `job/leader` | `docs/slips/leader.md` | **In `main` since November 30 (`f1bef69`)** |
 | `last-foe` | The fire wears Moon Faire's final boss; where the knight's model is (a sub-agent) | `job/last-foe` | `docs/slips/last-foe.md` | **In `main`, November 25, 23:10** |
 
 **Who owns which files, so two conversations never write the same one:**

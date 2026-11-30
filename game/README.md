@@ -9,7 +9,7 @@ Everything a build needs is in this folder (and `tools/`). Nothing is loaded fro
 | `engine/land/` | The land engine: open land round a place, drawn in squares round the walker |
 | `places/` | A place's data: where its houses, walls, water, lamps and trees are. And the land round it |
 | `data/` | Where feet can stand in each place |
-| `witches/` | The witches' models, one folder each |
+| `witches/` | The witches' models, one folder each. `walkers.js` makes whichever one leads walk the land, with her own step speeds |
 | `look/` | The Flipbook look |
 | `texture-packs/made-web/` | Chris's textures, with their labels in `index.csv` |
 | `art/` | Paintings |

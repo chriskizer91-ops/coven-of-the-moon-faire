@@ -13,6 +13,19 @@ hub made so the work could go on, as Chris asked on November 18. He can change a
 The full older record stays in the old repos and is not copied here:
 `envoi-on-the-longest-night` `docs/project-notes/decisions.md` and `moon-faire` `docs/project-notes/decisions.md`.
 
+## November 30, 2026, 12:45: any of the four witches can lead
+
+- **Chris, November 25 (built now):** "all four witches from the beginning, any of them can lead, so there has to be
+  a thing in the menu to change who's the walking-around model." `job/leader` is in `main` (`f1bef69`): "Who leads",
+  four buttons at the top of the menu's Coven tab. The choice is kept in the save and carried from page to page.
+- **A correction by the hub:** the witch who walked every page until now was **Io**, not Kore.
+- **The job's calls, each Chris's to change** (part F of `docs/questions.md`): the row sits at the top of the Coven
+  tab; each witch has a colour and an initial, not a portrait; a new game starts with Io; the menu stays open after
+  choosing; Kore and Europa take quick small steps so their feet do not slide; Io's run plays slower for the same
+  reason; the other three are not drawn following the leader.
+- The row's words ("Who leads", "Leading", "Kore leads now.") are stand-ins in `game/menu/menu-words.js`.
+- The week's usage ran out on November 26 and came back on November 30. One job at a time from here.
+
 ## November 26, 2026, 06:10: foes are met more often; the tiniest foes stand bigger
 
 - **Hub's call:** `job/fights-tune` was brought into `main` (`bc187d6`). What Chris felt in zone 1, measured: his

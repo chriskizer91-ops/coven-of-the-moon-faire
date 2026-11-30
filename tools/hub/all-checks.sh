@@ -14,7 +14,7 @@ ALL="zone-test-1 zone-test-2 zone-test-3 zone-test-4 story-test-2 story-test-3 s
 walk-test menu-test-1 menu-test-A-2 menu-test-A-3 menu-test-A-4 maps-test-maps maps-test-1 maps-test-2 maps-test-3
 maps-test-4 flight-test flight-ship-test-1 flight-ship-test-moored faire-test townsfolk-test journey-test
 journey-test-412 encounter-test-2 encounter-test-3 encounter-quick-1 encounter-long-1 encounter-quick-4
-encounter-long-4 frame-test-lab frame-test-1 frame-test-2 frame-test-3 frame-test-4"
+encounter-long-4 frame-test-lab frame-test-1 frame-test-2 frame-test-3 frame-test-4 leader-test"
 [ "$1" = all ] && set -- $ALL
 run() { name=$1; shift
   s=$(date +%s); timeout 5400 "$@" > "$L/$name.log" 2>&1; r=$?
@@ -44,6 +44,9 @@ for c in "$@"; do
     # how big each fighter stands on the screen, at three sizes (the fights-polish job's check)
     frame-test-lab) run $c python3 tools/battle-frame-test.py builds/fights-lab.html $L/frames-lab ;;
     frame-test-*) z=${c#frame-test-}; run $c python3 tools/battle-frame-test.py builds/zone-$z.html $L/frames-$z --land ;;
+    # who leads (the leader job's check): the quick run, one fight. leader-test-whole plays a fight with each of the four (about an hour)
+    leader-test) run $c python3 tools/leader-test.py builds --quick ;;
+    leader-test-whole) run $c python3 tools/leader-test.py builds ;;
     faire-test) run $c python3 tools/faire-test.py builds/faire-ending.html ;;
     townsfolk-test) run $c python3 tools/townsfolk-test.py builds/townsfolk-lineup.html ;;
     *) echo "$(date +%H:%M) $c: no such check" >> $L/summary.txt ;;
