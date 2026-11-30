@@ -72,11 +72,59 @@ The other choice was calmer steps with feet that slide.
 
 ### 3. The checks
 
-RESULTS_HERE
+All on pages built from this branch after `main` (7bd10af) was merged in, November 30. Page sizes as files: zone 1
+89.1 MB, zone 2 81.0 MB, zone 3 90.2 MB, zone 4 82.0 MB, the front door 76 KB (my files add a few KB).
+
+| Check | Pages | Good | Failed |
+|---|---|---|---|
+| `tools/leader-test.py`, part A (with a fight for each of the four, and a rest) | zone 1 | 52 | 0 |
+| `tools/leader-test.py`, parts B and C (saves, old saves, the flight to zone 2, the front door, the ending) | zones 1, 2, the front door | 16 | 1, a slip in the check (below), then B again: 13 good, 0 failed |
+| `menu-test`, whole | zone 1 | 93 | 0 |
+| `menu-test --only A` | zone 2 | 57 | 0 |
+| `zone-test` | zones 1, 2, 3, 4 | 28, 21, 25, 19 | 0 |
+| `story-test` (not owed: nothing the story reads changed; run in the same batch) | zones 2, 3, 4 | 61, 64, 76 | 0 |
+| `people-test` | zone 1 | 134 | 0 |
+| `journey-test builds`, whole | zone 1 to the ending | 63 | 0 |
+| `encounter-test --quick` | zone 1 | 36 | 0 |
+| Feet on the ground (the small page, section 2) | the four | 12 of 12 within 6 cm a second | 0 |
+
+Numbers from `leader-test`:
+- "Who leads": the smallest button is 220 by 77 px at 1280x720, 187 by 75 at 412x880, 205 by 77 at 880x412; none off
+  the screen. The arrow keys, Home, End and Enter work.
+- Each choice: she stands where the one before stood (0.000 m moved), facing the same way, her model on that spot
+  (0.000 m off), the one before no longer drawn, the story, the party and the game's keys unchanged; the menu says
+  "Kore leads now."; about 0.1 s here.
+- Each one walks 20 m in 16.8 to 17.7 s (1.1 to 1.2 m a second), her model with her all the way, the camera 4.4 to 5.8
+  m behind; and runs 10 m in about 3.5 s (2.9 m a second).
+- A fight with each leading: the land waits, all four fight, all four fights won; after it she still leads, where she
+  stood. A rest at the camp with Europa leading: the party whole, Europa still leads.
+- With `?test` nothing of the leader is written to the browser.
+- Real saves: Kore chosen is kept at once; the page opened again is made with Kore first (no other model built); a new
+  game in slot 2 starts with Io; slot 1 continued is Kore, slot 2 Europa; a save from before this job loads with whoever
+  walked in it (Io; and Callisto, tried with an old save in which she walked).
+- The journey: from zone 1 with Kore leading, board, set course, the leaving lines, the flight; zone 2's page opens made
+  with Kore; slot 1 says zone 2 with Kore. The front door's Carry on opens zone 2 with Kore. Zone 1 opened as the ending
+  at the Faire has Kore leading.
+- The slip in the check: after the old save in which Callisto walked, it chose Callisto again (already leading, so
+  nothing was written) and then looked for her in the save file. The game was right (her old save says Callisto, and
+  loads as Callisto); the check now chooses Europa there.
+- 0 page errors in every run.
+
+Heights as drawn (`leader-look.py`): Io 1.72 m, Kore 1.73, Europa 1.79, Callisto 1.83. Beside them: zone 1's camp
+people from Odile 1.52 m to Corwin 1.82 m; zone 3's Pim 0.98 m and Old Gil 1.82 m; zone 2's Tamsin 1.24 m. The slopes
+the pictures run up are as steep as she can stand on near each zone's start (a rise of 0.53 to 0.59 m in each metre).
 
 ### 4. Pictures
 
-PICTURES_HERE
+In the scratchpad folder, `leader/final/` (full path in the hub's scratchpad):
+- **For Chris, the menu's new place:** `shots/menu-who-leads-1280x720.png` and `shots/menu-who-leads-412x880.png`
+  (also `880x412`).
+- **For Chris, the four each leading on zone 1's land:** `look/sheet-zone-1.jpg`: a row for each witch, walking, running
+  up a slope, standing beside the smallest (Odile) and the tallest (Corwin) of the camp's people.
+- The same for each zone: `look/sheet-zone-2.jpg` to `sheet-zone-4.jpg`, and all four zones on one sheet,
+  `look/all-four-zones.jpg`.
+- After the flight: `shots/c-zone-2-landed-kore.png`; the ending with Kore: `shots/c-ending-kore.png`; each chosen and
+  after her 20 m: `shots/a-<witch>-chosen.png`, `a-<witch>-walked.png`.
 
 ### 5. What could not be checked here
 
@@ -143,4 +191,7 @@ only the leader drawn, some lines are said to someone the player does not see:
   check on zone 1 (`--quick`, part A): 37 good, 3 failed, all three a slip in the check itself (it compared against
   the state from before the first fight, which the fight's experience had changed).
 - Nov 26, 11:00 Cut off by the usage limit on Nov 25. Merged `main` (c5235d5): no clash. The check put right. The final
-  run started: four zone pages and the front door built, the check, the pictures, the hub's checks.
+  run started, and was lost when the weekly limit cut in.
+- Nov 30, 15:45 Merged `main` (7bd10af): no clash. One batch: the pages built, the check, the pictures, the hub's checks.
+  All passed but two slips in my own check (it loaded the slot in use, which opens nothing; and the file check), both
+  put right and run again.

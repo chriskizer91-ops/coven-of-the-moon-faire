@@ -269,8 +269,9 @@ def part_bc(b, d, page, shots, do_c, only_c=False):
         # the file
         f = pg.evaluate('(() => { const f = W3D.saves.toFile(); return f && JSON.parse(f.text).keys; })()')
         check(f and 'coven.where' in f, 'Save to a file holds the save (%d keys)' % len(f or {}))
-        choose('callisto'); f = pg.evaluate('(() => { const f = W3D.saves.toFile(); return f && JSON.parse(f.text).keys["coven.leader"]; })()')
-        check(f and json.loads(f)['who'] == 'callisto', 'once one is chosen, Save to a file carries her: %s' % f)
+        # (Callisto leads here by the old save's own word, so another is chosen: the choosing is what writes the key)
+        choose('europa'); f = pg.evaluate('(() => { const f = W3D.saves.toFile(); return f && JSON.parse(f.text).keys["coven.leader"]; })()')
+        check(f and json.loads(f)['who'] == 'europa', 'once one is chosen, Save to a file carries her: %s' % f)
         err = nav('W3D.saves.load(1)')
         check(not err and pg.evaluate('__w3d.who') == 'kore', 'back to slot 1: Kore')
         if shots: pg.screenshot(path=os.path.join(shots, 'b-slot-1-kore.png'))
