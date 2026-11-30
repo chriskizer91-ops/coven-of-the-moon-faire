@@ -262,9 +262,9 @@ def part_bc(b, d, page, shots, do_c, only_c=False):
         k1, k2 = kept(1), kept(2)
         check(k1['leader'] == 'kore' and k2['leader'] == 'europa', 'each slot keeps its own: slot 1 %s, slot 2 %s' % (k1['leader'], k2['leader']))
         # a save made before this job: no coven.leader; coven.where says who walked
-        for who_then in ['io', 'callisto']:
-            pg.evaluate("""(w) => { const s = JSON.parse(localStorage.getItem('coven.slot.1')); delete s.keys['coven.leader']; const wh = JSON.parse(s.keys['coven.where']); wh.who = w; s.keys['coven.where'] = JSON.stringify(wh); s.n = 3; localStorage.setItem('coven.slot.3', JSON.stringify(s)); }""", who_then)
-            err = nav('W3D.saves.load(3)')
+        for who_then, into in [('io', 3), ('callisto', 2)]:      # (into another slot each time: loading the slot in use opens nothing)
+            pg.evaluate("""([w, n]) => { const s = JSON.parse(localStorage.getItem('coven.slot.1')); delete s.keys['coven.leader']; const wh = JSON.parse(s.keys['coven.where']); wh.who = w; s.keys['coven.where'] = JSON.stringify(wh); s.n = n; localStorage.setItem('coven.slot.' + n, JSON.stringify(s)); }""", [who_then, into])
+            err = nav('W3D.saves.load(%d)' % into)
             check(not err and pg.evaluate('__w3d.who') == who_then and who_at_start() == who_then, 'a save from before this job, in which %s walked, loads with %s leading' % (who_then, who_then))
         # the file
         f = pg.evaluate('(() => { const f = W3D.saves.toFile(); return f && JSON.parse(f.text).keys; })()')
