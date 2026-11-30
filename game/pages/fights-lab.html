@@ -64,7 +64,6 @@ html,body{margin:0;min-height:100%;background:#0d0a14;color:#f0ecff;font-family:
 <script src="../battle/models/bramble.js"></script>
 <script src="../battle/models/colossus.js"></script>
 <script src="../battle/models/halcyon.js"></script>
-<script src="../battle/models/noctara.js"></script>
 <script src="../battle/models/lunara.js"></script>
 <script src="../battle/models/envoi.js"></script>
 <script src="../battle/models/stand-in.js"></script>
@@ -144,13 +143,17 @@ html,body{margin:0;min-height:100%;background:#0d0a14;color:#f0ecff;font-family:
   const zoneName = (z) => LW.zones[z], list = [];
   const story = (g, form, i) => { const w = W.gates[g.id] || {}, fw = form && w.forms ? w.forms[i] || {} : w, f = form || g; const alias = {}; for (const k in g.alias || {}) alias[k] = (W.gates[g.alias[k]] || {}).name || g.alias[k];
     return { arena: f.arena || g.arena, stand: f.stand || g.stand, scene: g.scene, foes: f.foes || g.foes, ends: f.ends || g.ends, canFlee: !!g.canFlee, alias: g.alias ? alias : undefined, fanfare: !!g.fanfare, words: fw }; };
+  // tidy: a fight here gives what it gives on the zone pages (CovenDraw.reward: the zone's reward scaled with how often
+  // meetings come, as meetings.js and land-fights.js reckon it). It gave the zone's unscaled `reward`, so the end card
+  // showed about 2 to 3 times the experience the same fight gives on the land. A road stone: as land-fights.js thing()
+  const road = (D) => D.where.find((w) => w.id === 'road') || D.where[0];
   for (const z of window.COVEN_PLAN.zones) {
     const D = Z[z];
     for (const k of ['A', 'B']) { const s = SL[z][k], w = D.where.find((x) => s.met.indexOf(x.id) >= 0) || D.where[0];
       list.push({ id: z + '-' + k, group: 'slots', name: zoneName(z) + ', ' + LW.slot + ' ' + k, note: s.job + (s.on ? '' : ' ' + LW.off), level: Math.max(D.levels[0] + 1, s.from || 1),
-        spec: (L) => ({ arena: D.arenas[0].id, foes: s.pack.slice(), foeLevel: [Math.max(D.levels[0], L - 1), Math.min(D.levels[1], L + 1)], reward: D.reward * (s.worth || 1) * DRAW.meanBase(w, D.band) / DRAW.base(s.pack, D.band), words: W.slots }) }); }
+        spec: (L) => ({ arena: D.arenas[0].id, foes: s.pack.slice(), foeLevel: [Math.max(D.levels[0], L - 1), Math.min(D.levels[1], L + 1)], reward: DRAW.reward(D) * (s.worth || 1) * DRAW.meanBase(w, D.band) / DRAW.base(s.pack, D.band), words: W.slots }) }); }
     for (const t of D.things || []) list.push({ id: t.id, group: 'big', name: zoneName(z) + ', ' + LW.things[t.id], note: LW.thingNote, level: 7,
-      spec: (L) => ({ arena: t.arena, foes: t.foes.slice(), foeLevel: [Math.min(L, t.levels[0]), Math.min(t.levels[1], L)], reward: D.reward, words: W.gates[t.words] }) });
+      spec: (L) => ({ arena: t.arena, foes: t.foes.slice(), foeLevel: [Math.min(L, t.levels[0]), Math.min(t.levels[1], L)], reward: DRAW.reward(D) * (t.worth || 1) * DRAW.meanBase(road(D), D.band) / DRAW.base(t.foes, D.band), words: W.gates[t.words] }) });
     for (const g of [D.gate].concat(D.big || [])) {
       // (the great wraith is one of the battle's own story fights: started by its kind, as the land starts it)
       if (g.kind) { list.push({ id: g.id, group: 'big', name: zoneName(z) + ', ' + ((W.gates[g.id] || {}).name || g.name), note: LW.bigNote.replace('{level}', g.level), level: g.level, spec: () => ({ kind: g.kind, arena: g.arena, canFlee: false }) }); continue; }
