@@ -13,6 +13,30 @@ hub made so the work could go on, as Chris asked on November 18. He can change a
 The full older record stays in the old repos and is not copied here:
 `envoi-on-the-longest-night` `docs/project-notes/decisions.md` and `moon-faire` `docs/project-notes/decisions.md`.
 
+## November 26, 2026, 06:10: foes are met more often; the tiniest foes stand bigger
+
+- **Hub's call:** `job/fights-tune` was brought into `main` (`bc187d6`). What Chris felt in zone 1, measured: his
+  first fight came on average 316 m (106 seconds of running) after the start, and then one every 260 m in the woods
+  round Wickhollow. Now the first comes 15 to 45 m after she leaves safe ground, and one about every 75 m after.
+- **Hub's call, Chris's to change (one number, `every` in `game/encounters/plan.js`):** 75 m. The job chose 58 m
+  (424 fights in the whole game, about 11.5 hours of fighting); 75 m is 329 fights and 8.9 hours; it was 181 and 5.1.
+  A meeting gives less in step, so the coven is the same level at each big fight. This replaces "about 180 fights".
+- The grace after a fight is 25 m (it was 70). Roads have always had meetings of their own and still do; camps and
+  towns are safe.
+- The Forge-Spark stands 0.75 m with a stronger glow; the Wickstoat 0.80 m (the hub's call); the Glowcaps stay.
+- **Not built, for Chris (B1):** more fights wear the coven down more between rests.
+
+## November 26, 2026, 04:55: the fight camera is in `main`
+
+- **Hub's call:** `job/fight-camera` (the Fable 5.2 sub-agent Chris asked for) was brought into `main` (`c5235d5`).
+  A move has three camera beats: close on whoever begins it, the hit, back out. A giant foe looms and may be cut by
+  the picture's edge; the party is no longer pulled back to fit it (beside the Great bramble a witch stood about 80
+  px tall on a 1600 by 750 screen; now 183 to 229). The arena's ground runs on into the painting; numbers keep apart.
+- **Hub's calls, Chris's to overturn** (`docs/questions.md`, E11): a cut, not a glide; 0.9 s close, 0.8 s on the hit.
+- **A correction to the entry below:** the four helpers with the fire's first form are Chris's own Moon Faire plan
+  ("the big body with four helpers"), not the job's choice. With them the game's own check of zone 4, which comes to
+  the fire at level 16, loses the last fight. How hard it should be stays Chris's call (E1).
+
 ## November 25, 2026, 23:15: the game is published; the fire wears its own model
 
 - **The game is published as linked pages** at the repo's GitHub Pages address (the second run of

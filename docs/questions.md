@@ -24,7 +24,7 @@ and is in `docs/decisions.md`.
 
 | | The call | What the game does now (my suggestion) |
 |---|---|---|
-| B1 | How many fights a zone | **Answered, November 25: "the foes should pop up in the wilds more often".** It was a meeting every 100 to 130 m, about 45 a zone. The `fights-tune` job is making it about every 50 to 65 m, with each meeting giving less, so the coven is no stronger at the big fights. You get the new numbers to try |
+| B1 | **How often foes are met in the wilds** (you: "the foes should pop up in the wilds more often") | **About every 75 m now** (25 seconds of running), and the first fight of a zone 15 to 45 m after she leaves safe ground. Before, in the woods round Wickhollow it was every 260 m, and your first fight came after about 316 m (106 seconds). Each fight gives less, so the coven is the same level at each big fight. The whole game: 329 fights, about 8.9 hours of fighting (it was 181 and 5.1). **One number, three choices:** every 58 m is 424 fights and 11.5 hours; every 75 m is 329 and 8.9; every 90 m is 274 and 7.4. Also yours: more fights wear the coven down more between rests (a careful player rests about 4 times a km now, 1.4 to 2.9 before). A fix would be to give back a little Life after each fight in the wilds; not built |
 | B2 | How often a creature is met, not a wisp or wraith | About one fight in 3, with both creatures of a zone turned on. With only the first of the two it would be about one in 6 |
 | B3 | What happens to a beaten creature | It is let go, not killed: the Rotwarden and the Glowcap root, the Forge-Spark gutters out, the Thornhound and the Rot-Stag run off, the Sapwight withers, the Wickstoat drops its lights and bolts, the Hoarmantle walks off |
 | B4 | The knight | He stops at 3/10 of his Life. Each answer gives him back 1/10, up to 6/10 |
@@ -41,7 +41,7 @@ and is in `docs/decisions.md`.
 |---|---|---|
 | C1 | Where each one lives | Zone 1: the Rotwarden (A), the Glowcap (B). Zone 2: the Forge-Spark (A), the Thornhound (B). Zone 3: the Sapwight (A), the Rot-Stag (B). Zone 4: the Wickstoat (A), the Hoarmantle (B) |
 | C2 | Their names and their moves' names | All stand-ins, in `game/encounters/words.js`. Two begin with "The" (the Rotwarden, the Rot-Stag) and six do not. The Hoarmantle's "Paws the ground" names a motion that was taken out |
-| C3 | The Forge-Spark's size | **Answered, November 25: "the tinier foes could be made bigger"; the Glowcaps stay small ("kind of cute").** The Forge-Spark goes from 0.49 m to about 0.75 m with a stronger glow. My call with it: the Wickstoat goes from 0.60 m to about 0.8 m. Say if the Wickstoat should stay as it was |
+| C3 | The smallest foes' size | **Done, November 26:** the Forge-Spark stands 0.75 m (it was 0.49) with a brighter fire and more embers; the Wickstoat 0.80 m (it was 0.60; my call). The Glowcaps are as they were. Each is one number |
 | C4 | The Forge-Spark's weakening move | "Lure" |
 | C5 | The Wickstoat's sparks at the start of a fight | 3 lit |
 | C6 | The Hoarmantle: another round on its hair and horns? | They are softer than your sheet: streaks where yours has layered locks, and paler, more banded horns |
@@ -75,7 +75,7 @@ kept. Each of these is yours to change.
 
 | | The call | What the game does now | The other choice |
 |---|---|---|---|
-| E1 | **How hard it is.** A level-20 coven, played with care, wins Easy 44 times in 100, Medium 14, Hard 4, Crazy 1 (an expert: 70, 29, 10, 2). Before the helpers came in, the same player won every time | Four helpers stand with the fire's first form: two wraiths and two frost wisps. Nearly every lost fight is lost to them | Fewer or weaker helpers (my suggestion: two, so Easy is won about 3 times in 4), or your plan's "wraiths and brambles" |
+| E1 | **How hard it is.** A level-20 coven, played with care, wins Easy 44 times in 100, Medium 14, Hard 4, Crazy 1 (an expert: 70, 29, 10, 2). Before the helpers came in, the same player won every time. The game's own check of zone 4, which comes to the fire at level 16, now loses this fight | Four helpers stand with the fire's first form, as your Moon Faire plan says ("the big body with four helpers"): two wraiths and two frost wisps, at the fire's level. Nearly every lost fight is lost to them. Your plan's numbers were on Moon Faire's scale; on this game's rules four helpers weigh more | Two helpers on Easy and Medium, or helpers a level or two under the fire (my suggestion: measure both and take the one that lets a careful coven win Easy about 3 times in 4) |
 | E2 | How the first form ends | It stops at 45% of its Life; it cannot be sealed | Your plan: it falls when its Life is gone or Kore seals it |
 | E3 | The final form's numbers and end | Its own Life; no blow ends it; only Kore's Sealed Fate does | Your plan: the first form's body with 20% more Life and 10% bigger blows, ended in the Curtain Call |
 | E4 | A party lost in the final form | Starts again at the final form, and the card asks again | Your plan: the whole fight again from before the first form |
@@ -85,6 +85,7 @@ kept. Each of these is yours to change.
 | E8 | How fine the fire is drawn | 21,104 triangles, as you approved it | 10,724, as Envoi's page of this fight used |
 | E9 | The card's words ("How strong is the fire?") | Stand-ins. The four names are Moon Faire's own | Your words |
 | E10 | **The knight.** The only finished knight in your four games is the new Halcyon in Envoi (the base doll in the paladin outfit, about 50,000 triangles, a glow, motions borrowed from Io). Aethermoor M7 has no knight of light | The knight still wears the old stand-in | Bring the new Halcyon in (about half a day; about 6 MB more on zone 3's page, which has 4.8 MB of room: something else would have to give) or tell me where the one you mean is being built |
+| E11 | **The fight camera: cut or glide, and how long it stays close** | It cuts in on whoever begins a move (0.9 s), shows the hit (0.8 s), then backs out. A cut, not a glide: a fast glide swings through whoever stands between | A glide (one switch, `FRAMING.cuts.into` in `game/battle/screen.js`); longer or shorter holds (two numbers beside it) |
 
 ## The thirteen questions of November 18 (all answered)
 
