@@ -38,6 +38,17 @@
     const w = W3D.WITCHES.find((q) => q.id === id); if (!w) throw new Error('no witch called ' + id);
     const m = G.MF_WITCHES[w.key].raw('lightest'), phased = !!m.ACTIONS;
     if (m.spellLight && m.spellLight.parent) m.spellLight.parent.remove(m.spellLight);   // her spell light is not lit while she walks
+    // tidy (November 30): Kore's and Europa's cloth (veils, shawl, kerchiefs, skirt tiers) hangs in her model's `fx` group,
+    // not under `root`, because the kit works it out in world space; the battle adds both, the land only ever added root,
+    // so she walked without it. Now `fx` follows root into and out of whatever holds root (the page's start, setWho both
+    // ways), at the origin and unscaled as the kit wants. Her spell effects in `fx` stay hidden (the kit hides them each
+    // frame). Each time she is put in, her cloth is laid afresh on her next step (reset), and the kit itself lays it afresh
+    // after any jump of more than 1 m (a save, a fight, a flight), so it never streaks across the land
+    if (m.fx) {
+      m.fx.position.set(0, 0, 0); m.fx.rotation.set(0, 0, 0); m.fx.scale.set(1, 1, 1);
+      m.root.addEventListener('added', () => { const p = m.root.parent; if (p && m.fx.parent !== p) p.add(m.fx); if (m.reset) m.reset(); });
+      m.root.addEventListener('removed', () => { if (m.fx.parent) m.fx.parent.remove(m.fx); });
+    }
     const A = { id, root: m.root, model: m, walkRun: false, camera: null, phase: 0, cur: '', triangles: m.triangles, wb: 0, rb: 0,
       natural: phased ? STEP.phased.natural : STEP[id] || undefined,
       animate(phase, wb, t, dt) {
