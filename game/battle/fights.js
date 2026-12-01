@@ -4,7 +4,7 @@
 // and in the last band, now and then, the Bramble Colossus) at levels in the band's range and play on the band's painting. The party comes in as it stands: its level, HP, MP and the story's
 // flags, with one of each herb it carries to use (the menu shows how many it carries). GameFights.config(kind, party,
 // opts) -> the cfg for BattleScreen.start, without `game` (the game adds it).
-//   kind: 'first' | 'wild' | 'greatWraith' | 'dawnroost' | 'halcyon' | 'story' (Coven (tidy): 'finale' taken out)
+//   kind: 'first' | 'wild' | 'greatWraith' | 'dawnroost' | 'story' (Coven (tidy): 'finale' taken out; Coven (knight): 'halcyon' taken out)
 //   party: { level, xp, hp: { io, sol }, mp, herbs, flags, items } (hp and mp null mean full; items: the keepsakes found
 //            and who wears each, keepsakes.js)
 //   opts: { band, scene, seen, pack } for a wild fight (seen: the band's wild fights so far; pack: a set pack, for tests)
@@ -48,7 +48,8 @@
     frostWisp: { kind: 'wisp', shadow: 0.3, tall: 1.0, yawBias: 0, glow: [0.9, 0x9fd8ff], state: (u) => ({ level: u.level }) },
     bramble: bram(1.9, 1.0, 1.6, 1.9), brambleAmbush: bram(1.6, 1.0, 1.7, 1.9), brambleTowering: bram(2.3, 1.1, 1.4, 2.2), brambleAncient: bram(2.7, 1.5, 2.1, 2.9),
     greatWraith: { kind: 'wraith', shadow: 1.9, tall: 7.4, yawBias: 0, glow: [3.6, 0xffa24a], reach: 1.6, near: 3.6, fxScale: 2.8, lights: true },
-    halcyon: { kind: 'halcyon', shadow: 0.62, tall: 2.11, yawBias: 0, glow: [1.4, 0x6f9cff], appearColor: [0.45, 0.55, 0.95], stop: 0.95 },
+    // Coven (knight): old Envoi's Halcyon look is gone with her model (was: halcyon: { kind: 'halcyon', shadow: 0.62, tall: 2.11,
+    // yawBias: 0, glow: [1.4, 0x6f9cff], appearColor: [0.45, 0.55, 0.95], stop: 0.95 }); the knight of light carries her own look
     // Coven (tidy): Noctara's look is gone with her model (old Envoi's finale; nothing in this game draws her)
     // the Bramble Colossus: about 8 m tall and 11 m across; the heroes stop well short of its mound, and the camera frames
     // it by its width
@@ -108,7 +109,7 @@
     if (id === 'wisp' || id === 'frostWisp') return makeWisp({ seed: i + 1, frost: id === 'frostWisp' });
     if (VARIANT[id]) return makeBramble({ variant: VARIANT[id], level });
     if (id === 'colossus') return makeBrambleColossus({ level });
-    if (id === 'halcyon') return makeHalcyon({});
+    // Coven (knight): was: if (id === 'halcyon') return makeHalcyon({}); (old Envoi's Gloam Knight: nothing draws her now)
     throw new Error('no foe ' + id);
   }
   // the party as the engine takes it: each hero's level, HP and MP as they stand, and what the keepsakes she wears add
@@ -287,32 +288,10 @@
         loseText: 'The party falls in the courtyard. They wake at the last rest with everything they had, and the wraiths still circle the node.',
       });
     }
-    if (kind === 'halcyon') {
-      const c = base('northern-crossroads', P);
-      c.heroes[0].home = [560, 690]; c.heroes[1].home = [645, 752]; c.slots = [[895, 622]];
-      if (arena) inArena(c, ARENA_OF.halcyon, ARENA_AT.knight, opts);
-      return Object.assign(c, {
-        alias: { halcyon: 'The Gloam Knight' },
-        fight: () => ({ party: partyOf(P), foes: [{ id: 'halcyon' }], flags: flagsOf(P, { kestrel: true }), ...bagOf(P), ends: { retreat: { foe: 'halcyon', below: 0.2 } } }),
-        introMsg: 'The road north to the shipyard crosses an old ruined crossroads. Someone is waiting there.',
-        introAfter: 'A knight in dark armor steps out of the dark, her blade already drawn.',
-        attackText: () => 'The knight attacks!',
-        knowLines: Object.assign([
-          'Sol knows the way this knight fights. It is the way she was taught to fight, in the waystation yard, by one Warden only.',
-          '“Halcyon?” Her teacher, who went north eight years ago and never came back.',
-        ], { vow: 'Warden’s Vow. Sol knows that stance. “She taught me that.”' }),
-        kestrelLine: 'Sol calls out the name Halcyon gave her: “It’s me. Kestrel!”',
-        retreatLines: ['Halcyon steps back from them, her blade lowered.', 'The dark rises round her like smoke, and she is gone.'],
-        sparedLines: ['Io is down. The knight walks toward her, blade low.', 'Sol drags herself up and stands over Io, her sword raised.', 'Halcyon’s blade stops. For a long moment she only looks at her old squire.', 'Then she steps back into the dark, and is gone.'],
-        stoopLines: ['The fight has stirred an old memory: Halcyon in the waystation yard, teaching her squire to hover before she strikes.', 'Sol springs up and hangs in the air like a kestrel.'],
-        spared: true,
-        endTitles: { retreat: 'Halcyon retreats', lose: 'Spared' },
-        endTexts: {
-          retreat: 'Halcyon is gone into the dark, and the road to the shipyard is open. Sol has learned Kestrel Stoop.',
-          lose: 'Halcyon spared them for her old squire’s sake. The road to the shipyard is open, and Sol has learned Kestrel Stoop.',
-        },
-      });
-    }
+    // Coven (knight): old Envoi's Halcyon fight (her ambush at the crossroads, kind 'halcyon') is gone: no page asks for it,
+    // and its foe's model (halcyon.js, the Gloam Knight) is no longer in the game. Zone 3's knight of light, played as
+    // Halcyon, is a 'story' fight and wears the new Halcyon (game/encounters/foes.js). Its rules and sums in rules.js and
+    // sim.js stay (battle-balance.mjs uses them).
     // Coven (tidy): old Envoi's finale (Noctara and Halcyon at the dead Moonwell) is gone: no page asks for it, and
     // its foe's model is no longer loaded. This game's last fight is the fire's (zone 4's gate, a 'story' fight)
     throw new Error('no fight ' + kind);

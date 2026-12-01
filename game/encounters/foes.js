@@ -10,13 +10,15 @@
 //   echo      on a move: it is one of Io's own spells (Io's move of that name); Io can answer it with the same spell
 //   act       on a move: which of its model's motions plays
 // A foe with no model of its own WEARS the nearest model the battle has, as a stand-in:
-//   the knight of light wears Halcyon's (the Gloam Knight of the new Envoi: dark armour, where the story says "all light");
+//   the knight of light wore Halcyon's (the Gloam Knight of the new Envoi: dark armour) until the knight job (below);
 //   the fire, in both forms, wore Noctara's (the new Envoi's last foe) until the last-foe job (below);
 //   the great bramble is the battle's own Bramble Colossus, made weaker for where it stands in the story.
 // last-foe: the fire now wears its own model, in both forms: Moon Faire's final foe, "the fire that would not end"
 // (game/battle/models/final-fire.js, copied in as it is; game/battle/models/final-fire-foe.js plays it in the battle).
 // Each of its moves plays the nearest of the model's two moves (blow: its iron hand strikes; call: its rings line up,
 // flame streams in from the party's side and bursts). Only `act` changed in the moves: no rule and no number.
+// knight: the knight of light now wears the new Halcyon from Envoi (Chris, November 30): Moon Faire's base doll in the
+// paladin outfit, with a glow made in code (game/battle/models/knight-foe.js). Her moves and their `act` are as they were.
 (function (G) {
   'use strict';
   const RL = G.BattleRules, WORDS = (G.COVEN_FIGHT_WORDS || {}).gates || {};
@@ -66,7 +68,11 @@
   for (const id in FOES) RL.FOES[id] = FOES[id];
   // how each looks in the battle (game/battle/fights.js reads this): the model it wears, and its light
   G.COVEN_FOE_LOOKS = Object.assign(G.COVEN_FOE_LOOKS || {}, {
-    knightOfLight: { wears: 'halcyon', standIn: true, look: { glow: [1.7, 0xfff0c8], appearColor: [1, 0.94, 0.78], hitColor: 0xfff1d0, hitRGB: [1, 0.92, 0.75], near: 2.2, downAct: 'kneel' } },
+    // knight: the knight of light in the new Halcyon from Envoi (Chris, November 30): Moon Faire's base doll in the paladin
+    // outfit, with a glow made in code (game/battle/models/knight-foe.js plays it in the battle). She is played as Halcyon
+    // (kind 'halcyon': her moves run through the battle's HALCYON_MOVES, as before). 1.65 metres tall (her bun's top; measured in the battle). Was: wears: 'halcyon',
+    // standIn: true (old Envoi's Gloam Knight, dark armour), with the same light, colours, reach and fall as here.
+    knightOfLight: { make: 'makeKnightFoe', opts: { detail: 1, glow: 1 }, look: { kind: 'halcyon', tall: 1.65, shadow: 0.55, yawBias: 0, stop: 0.95, glow: [1.7, 0xfff0c8], appearColor: [1, 0.94, 0.78], hitColor: 0xfff1d0, hitRGB: [1, 0.92, 0.75], near: 2.2, downAct: 'kneel' } },
     // last-foe: the fire, in its own model (it wore Noctara's, as a stand-in). As Moon Faire shows it: about 8 m tall
     // and 4.8 m across whole, 12 m and 9.6 m broken open; crimson and rose light; standing about 12 m from the party,
     // turned a little toward it (stand: where it stands in its arena, in metres, whatever the fight's own stand says;
