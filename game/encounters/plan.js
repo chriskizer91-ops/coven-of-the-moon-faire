@@ -24,11 +24,13 @@
     // near home, harder in the fen): the file's `every`s are scaled together so that their average (weighted by
     // `part`) is this. What an ordinary meeting gives (`reward`: its experience and shards) is scaled down in step, so
     // a kilometre walked in the wilds still gives what it gave, and the coven is the same level at each big fight.
-    // Roads count as wilds, as before; inside a place, the camp and their margin there are still none.
+    // Roads have fewer (`road`, below); inside a place, the camp and their margin there are still none.
     wilds: {
-      // hub, November 26: 75, not the job's 58. At 58 the whole game is 424 fights and about 11.5 hours of fighting; at 75 it
-      // is 329 fights and about 8.9 hours (it was 181 and 5.1). Chris's to change: 58, 75 or 90 are in docs/questions.md (B1)
-      every: 75,     // metres walked in the wilds between two meetings, on average (before: about 191 in zone 1, 125, 115 and 118 in zones 2 to 4)
+      // Chris, November 30: "I think foes at every 58 m off the road and less on the road." So `every` is the average off
+      // the road, and a zone's road ground (its ground with id 'road') has meetings `road` times as far apart: 58 x 1.5 =
+      // 87 m. The 1.5 is the hub's call, Chris's to change. (It was 75 everywhere, the hub's call of November 26.)
+      every: 58,     // metres walked off the road between two meetings, on average (before all this: about 191 in zone 1, 125, 115 and 118 in zones 2 to 4)
+      road: 1.5,     // on a road, meetings are this many times as far apart as off it
       first: 30,     // the first meeting on a zone's page comes after half to one and a half times this many metres of wilds (before: the calm, 70, then the usual wait)
       calm: 25,      // after every fight, won, run from or lost: no meeting for this many metres (before: 70). So two never come back to back
     },

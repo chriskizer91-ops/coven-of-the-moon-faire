@@ -56,8 +56,20 @@
   // kilometre walked gives what it gave before and the level at each big fight does not move
   const W = () => PLAN().wilds || {};
   const own = (D) => { let a = 0, n = 0; for (const w of D.where) if (w.part > 0 && w.every) { a += w.every * w.part; n += w.part; } return n ? a / n : 0; };
-  const often = (z) => { const D = zoneOf(z), o = own(D), e = D.wildsEvery || W().every; return o && e ? o / e : 1; };
-  const every = (z, w) => w.every / often(z);
+  // hub, November 30 (Chris: "foes at every 58 m off the road and less on the road"): the plan's `every` is now the average
+  // off the road (a zone's grounds but its road ground, weighted by `part`, each keeping its own share), and the road
+  // ground (id 'road') has meetings `wilds.road` times as far apart. often(z) is how many times as many meetings the
+  // same walk brings as the zone's own numbers did (each ground's share of the walk over its metres between meetings);
+  // with `road` 1 or missing this is all exactly as fights-tune made it
+  const isRoad = (w) => w.id === 'road';
+  const offOwn = (D) => { let a = 0, n = 0; for (const w of D.where) if (w.part > 0 && w.every && !isRoad(w)) { a += w.every * w.part; n += w.part; } return n ? a / n : 0; };
+  const every = (z, w) => {
+    const D = zoneOf(z), e = D.wildsEvery || W().every, r = W().road || 1; if (!e || !w.every) return w.every;
+    if (r === 1) { const o = own(D); return o ? w.every * e / o : w.every; }
+    if (isRoad(w)) return e * r;
+    const o = offOwn(D); return o ? w.every * e / o : w.every;
+  };
+  const often = (z) => { const D = zoneOf(z); let a = 0, b = 0; for (const w of D.where) if (w.part > 0 && w.every) { a += w.part / every(z, w); b += w.part / w.every; } return a && b ? a / b : 1; };
   const reward = (z) => zoneOf(z).reward / often(z);
   const calm = (z) => (W().calm != null ? W().calm : zoneOf(z).calm);
   const first = () => W().first || 0;

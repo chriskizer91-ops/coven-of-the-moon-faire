@@ -26,7 +26,12 @@
       { id: 'hard', level: 22 },
       { id: 'crazy', level: 22.8 },
     ],
-    helpers: ['wraith', 'wraith', 'frostWisp', 'frostWisp'],   // form one's helpers, at the setting's level
+    helpers: ['wraith', 'wraith', 'frostWisp', 'frostWisp'],   // form one's helpers
+    // hub, November 30. Chris, on the four helpers: "It should still be hard but less so." The helpers stand this many levels
+    // under the fire (they were at its level: 0). With 2, a careful level 20 coven wins Easy about 76 times in 100 (it was
+    // 44; Moon Faire's own plan measured 80), Medium 41, Hard 12, Crazy 5. The hub's call, Chris's to change: one number
+    // (node tools/last-fight-balance.mjs --under N tries another)
+    helpersUnder: 2,
     refill: true,                              // the party comes to the final form with full HP and MP, every witch up
     // the card is asked for each time the last fight is begun (so a lost fight can be tried again easier). The one
     // time it is not: the final form straight after form one, in the same go (the setting chosen there carries on)

@@ -78,7 +78,7 @@
       LF.fresh = false; LF.setting = s; LF.level = s.level;
       const st = Object.assign({}, o.story), lv = (f) => Object.assign({}, f, { level: s.level });
       st.foes = o.story.foes.map(lv);
-      if (form === 0) st.foes = st.foes.concat((d.helpers || []).map((id) => ({ id, level: s.level })));
+      if (form === 0) st.foes = st.foes.concat((d.helpers || []).map((id) => ({ id, level: Math.max(1, s.level - (d.helpersUnder || 0)) })));   // hub, November 30: helpersUnder
       const o2 = Object.assign({}, o, { story: st });
       if (form === 1 && d.refill) delete o2.party;                // every witch up, full HP and MP
       let r = null;

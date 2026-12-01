@@ -13,6 +13,27 @@ hub made so the work could go on, as Chris asked on November 18. He can change a
 The full older record stays in the old repos and is not copied here:
 `envoi-on-the-longest-night` `docs/project-notes/decisions.md` and `moon-faire` `docs/project-notes/decisions.md`.
 
+## November 30, 2026, 20:27: Chris answers four calls (the last fight, the leader, how often foes come)
+
+- **Chris, on the last fight's four helpers (E1): "It should still be hard but less so."** He also asked whether
+  "helpers" meant buff items: they are the four small foes that stand with the fire's first form (two wraiths, two
+  frost wisps).
+  - **Hub's call, Chris's to change (one number, `helpersUnder` in `game/battle/last-fight-data.js`):** the four
+    helpers stand 2 levels under the fire. A careful level-20 coven now wins Easy 78 times in 100, Medium 41, Hard 11,
+    Crazy 5 (it was 44, 14, 4, 1); an expert 91, 57, 27, 10 (it was 70, 29, 10, 2). Moon Faire's own plan measured
+    Easy at 80 for the careful player. `node tools/last-fight-balance.mjs --under N` tries another number.
+- **Chris, on who is drawn (F1): "When you are walking around only the witch you have selected as your leader which
+  can freely be swapped is drawn walking around."** **Stands.** The other three are not drawn on the land.
+- **Chris, on how often foes come (B1): "I think foes at every 58 m off the road and less on the road."** Built:
+  `every: 58` off the road in `game/encounters/plan.js`. This replaces the hub's 75 of November 26.
+  - **Hub's call, Chris's to change (one number, `road` beside it):** on a road, meetings are 1.5 times as far
+    apart, so about every 87 m.
+  - What it comes to: 377 fights in the whole game, about 10.1 hours of fighting (at 75 m it was 329 and 8.9). A
+    meeting gives less in step, so the coven is the same level at each big fight. The woods round Wickhollow stay
+    the kindest ground (about every 79 m), as zone 1's own file sets its shares.
+- **Chris asked "Which Knight for what?" (E10).** Still open. The hub asked again in plainer words: the knight of
+  light is the big foe on zone 3's north road (Halcyon); she wears a stand-in model.
+
 ## November 30, 2026, 17:41: Kore wears her veil and shawl on the land
 
 - **Chris asked:** "Do you know why the jester witch isn't wearing her cloaks". The cause: her cloth is a second part
