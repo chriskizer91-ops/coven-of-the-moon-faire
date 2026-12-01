@@ -1,6 +1,6 @@
 # Coven of the Moon Faire: the board
 
-Last updated: November 30, 2026, 17:41, by the hub.
+Last updated: November 30, 2026, 20:58, by the hub.
 
 **Only the hub changes this board.** A job conversation writes only its own slip, `docs/slips/<name>.md`, on its own
 branch `job/<name>`. The rules are in `CLAUDE.md`.
@@ -92,10 +92,30 @@ ceiling was 1.5; nothing is shrunk without Chris's word).
 | `fights-tune` | `job/fights-tune` | **In `main` since November 26, 06:05 (`bc187d6`).** A meeting about every 75 m; the Forge-Spark 0.75 m, the Wickstoat 0.80 m | `docs/slips/fights-tune.md` |
 | `leader` | `job/leader` | **In `main` since November 30, 12:40 (`f1bef69`).** "Who leads" at the top of the menu's Coven tab: any of the four walks, kept in the save and carried from page to page; each witch's feet keep to the ground | `docs/slips/leader.md` |
 | `tidy` | `job/tidy` | **In `main` since November 30, 17:41 (`701014b`).** Kore and Europa wear their cloth on the land; Noctara's unused model out; no old Envoi line when a foe stops; the lab pages give a fight's own reward; the nine big fights replayed, all won | `docs/slips/tidy.md` |
+| `knight` | `job/knight` | **Started November 30.** Envoi's new Halcyon (the base doll in the paladin outfit, with a glow) on the knight of light's fight in zone 3 | `docs/slips/knight.md` |
 | `last-foe` | `job/last-foe` | **In `main` since November 25, 23:10 (`c644a0f`).** The fire's own model in both forms; the card with four strengths; the knight found, not built | `docs/slips/last-foe.md` |
 
 When each has "Report for the hub" at the top of its slip: review it, bring it in, run the checks its files touch,
 send Chris a set of builds.
+
+### Newest (November 30, 20:58)
+
+- **Chris answered four calls** (all in `docs/decisions.md`), and the hub built three of them itself:
+  - **Foes every 58 m off the road, fewer on it.** `wilds: { every: 58, road: 1.5 }` in `game/encounters/plan.js`:
+    `every` is the average off the road, and a zone's road ground (id `road`) has meetings 1.5 times as far apart
+    (87 m; the 1.5 is the hub's call). `game/encounters/draw.js` works it out (`every`, `often`); with `road` 1 it is
+    exactly as before. `node tools/encounter-balance.mjs`: every target met, 377 fights, about 10.1 hours.
+  - **The last fight "still hard but less so".** `helpersUnder: 2` in `game/battle/last-fight-data.js`: the four
+    helpers stand 2 levels under the fire. `node tools/last-fight-balance.mjs --n 300`: careful 78, 41, 11, 5 in 100
+    (it was 44, 14, 4, 1); expert 91, 57, 27, 10. `--under N` and `--helpers a,b` try other choices.
+  - **Only the leader is drawn on the land.** Settled; nothing to build.
+  - **The knight of light wears Envoi's new Halcyon.** The `knight` job (`job/knight`, a sub-agent, Opus 5.5 high)
+    started November 30 from `3903436`. Its slip will be `docs/slips/knight.md`.
+- **Checks on pages built with the first two:** `encounter-test --quick` zone 1: 36 good; `big-fights-test` zone 4
+  (the fire's two forms at Easy and the great bramble, each played to its end and won): 4 good; `zone-test` zone 4:
+  19. All 0 failed.
+- **Not checked:** `encounter-test` whole on any zone at the new spacing; zones 2 and 3 in a browser (the sums cover
+  them); how the spacing and the last fight feel (Chris).
 
 ### Newest (November 30, 17:41)
 
