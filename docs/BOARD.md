@@ -1,6 +1,6 @@
 # Coven of the Moon Faire: the board
 
-Last updated: November 30, 2026, 20:58, by the hub.
+Last updated: December 1, 2026, 00:25, by the hub.
 
 **Only the hub changes this board.** A job conversation writes only its own slip, `docs/slips/<name>.md`, on its own
 branch `job/<name>`. The rules are in `CLAUDE.md`.
@@ -92,11 +92,39 @@ ceiling was 1.5; nothing is shrunk without Chris's word).
 | `fights-tune` | `job/fights-tune` | **In `main` since November 26, 06:05 (`bc187d6`).** A meeting about every 75 m; the Forge-Spark 0.75 m, the Wickstoat 0.80 m | `docs/slips/fights-tune.md` |
 | `leader` | `job/leader` | **In `main` since November 30, 12:40 (`f1bef69`).** "Who leads" at the top of the menu's Coven tab: any of the four walks, kept in the save and carried from page to page; each witch's feet keep to the ground | `docs/slips/leader.md` |
 | `tidy` | `job/tidy` | **In `main` since November 30, 17:41 (`701014b`).** Kore and Europa wear their cloth on the land; Noctara's unused model out; no old Envoi line when a foe stops; the lab pages give a fight's own reward; the nine big fights replayed, all won | `docs/slips/tidy.md` |
-| `knight` | `job/knight` | **Started November 30.** Envoi's new Halcyon (the base doll in the paladin outfit, with a glow) on the knight of light's fight in zone 3 | `docs/slips/knight.md` |
+| `knight` | `job/knight` | **In `main` since December 1, 00:25.** Envoi's new Halcyon (the base doll in the paladin outfit, with a glow) on the knight of light's fight in zone 3; the old stand-in removed | `docs/slips/knight.md` |
 | `last-foe` | `job/last-foe` | **In `main` since November 25, 23:10 (`c644a0f`).** The fire's own model in both forms; the card with four strengths; the knight found, not built | `docs/slips/last-foe.md` |
 
 When each has "Report for the hub" at the top of its slip: review it, bring it in, run the checks its files touch,
 send Chris a set of builds.
+
+### Newest (December 1, 00:25)
+
+- **`knight` is in `main`.** The knight of light wears Envoi's new Halcyon in her fight in zone 3 (Chris,
+  November 30): the base doll in the paladin outfit, with a glow.
+  - **New:** `game/battle/models/knight-foe.js` (`makeKnightFoe`) plays her; `halcyon-paladin.js` and `doll/` (six
+    files) are copied in from `envoi-on-the-longest-night`, each with its line in `assets/INDEX.csv`. Two copied
+    files are changed here, marked "Coven": `doll_tex.js` reads the 20 pictures it shares with Io's `io_tex.js`
+    and leaves out five the hidden body wears; `doll_light.js` makes the light model once per doll (the battle
+    makes a foe twice per fight).
+  - **Gone:** the stand-in `game/battle/models/halcyon.js` (out of all nine pages, deleted with its index line) and
+    old Envoi's unused Halcyon fight in `game/battle/fights.js`. Its rules in `rules.js` and `sim.js` stay.
+  - **Numbers:** 1.65 m tall (the stand-in 2.11 m); 49,999 triangles; the resting frame draws 314,302 triangles in
+    139 draw calls (309,759 and 158 with the stand-in). About 6 s to make her in this machine's browser.
+  - **Page sizes as files:** zone 3 **94.4 MB** (was 90.2; the builder warns at 95, so 0.6 MB is left before the
+    warning and 5.6 before it stops); fights lab 27.8; zone 1 88.8; zone 2 80.8; zone 4 81.8; `battle.html` 18.2.
+- **Checks (the job's closing run, on pages built from its tip):** `battle-frame-test` the knight only 129, the
+  fights lab 278, zone 3 with the land 64; `zone-test` zone 3 25; `story-test` zone 3 64; `big-fights-test` zone 3
+  (the knight's fight on the zone page, played to her stop and won, no page errors) 2; all 0 failed.
+  `encounter-test --quick` zone 3: 36 good, 1 failed, and the one was the check's own timing (it forgot what the
+  page was told a moment too late). The hub fixed the check and ran it again: the re-run was under way as this was written.
+  `battle-balance` 49 of 51 (the same two old Envoi misses as before) and `encounter-balance` every target met:
+  both the same as before the change.
+- **Not checked:** zones 1, 2 and 4 and the creature labs were built but not opened after `halcyon.js` came out
+  (the only change in them is one script line removed). Frame rate, motion, the glow in motion, how long she takes
+  to make on a laptop or phone, whether she shows unpainted for a frame as she appears.
+- **New calls for Chris:** part G of `docs/questions.md` (her height, how dark her armour reads, her motions,
+  Halcyon on the land).
 
 ### Newest (November 30, 20:58)
 

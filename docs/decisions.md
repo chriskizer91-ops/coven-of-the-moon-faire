@@ -13,6 +13,23 @@ hub made so the work could go on, as Chris asked on November 18. He can change a
 The full older record stays in the old repos and is not copied here:
 `envoi-on-the-longest-night` `docs/project-notes/decisions.md` and `moon-faire` `docs/project-notes/decisions.md`.
 
+## December 1, 2026, 00:25: the knight of light wears Envoi's new Halcyon (in `main`)
+
+- **Built on Chris's word of November 30** ("this is the new model to use for the knight of light": Envoi's newer
+  doll, in the paladin outfit, with a glow). The `knight` job copied in seven files from `envoi-on-the-longest-night`
+  (`halcyon-paladin.js` and the doll's six, each with its line in `assets/INDEX.csv`) and made
+  `game/battle/models/knight-foe.js`, which plays her in the fight. Only her fight changed: no level, Life, stop,
+  reward or word. Zone 3's page is 94.4 MB as a file (it was 90.2); the fights lab 27.8 MB.
+- **Hub's call:** the old stand-in (`game/battle/models/halcyon.js`, old Envoi's dark Gloam Knight) is deleted with
+  its line in `assets/INDEX.csv`, and old Envoi's unused Halcyon fight is out of `game/battle/fights.js`. Nothing
+  drew either. Both are still in the old repo.
+- **Hub's calls, each Chris's to change** (they are G1 to G7 in `docs/questions.md`): she stands 1.65 m tall, the
+  doll's own height (the stand-in was 2.11 m); when hit she rocks back a little; when her fight stops she turns,
+  walks about 2 m off and fades into the dark; her strikes play at full length (4.7 s); her moves use Io's motions,
+  as Envoi's own file maps them; five pictures that only the doll's hidden body wears were left out (0.5 MB).
+- **Hub's call:** `tools/encounter-test.py` forgets what the page was told before it puts the coven at the big
+  fight's spot, not after. In this slow browser the page was told in between and the check lost it (zone 3, once).
+
 ## November 30, 2026, 20:27: Chris answers four calls (the last fight, the leader, how often foes come)
 
 - **Chris, on the last fight's four helpers (E1): "It should still be hard but less so."** He also asked whether

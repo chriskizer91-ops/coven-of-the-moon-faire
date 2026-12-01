@@ -85,7 +85,7 @@ kept. Each of these is yours to change.
 | E7 | When the fire breaks open into its final form | At the start of the final form's fight | At the end of the first form's fight |
 | E8 | How fine the fire is drawn | 21,104 triangles, as you approved it | 10,724, as Envoi's page of this fight used |
 | E9 | The card's words ("How strong is the fire?") | Stand-ins. The four names are Moon Faire's own | Your words |
-| E10 | The knight of light's model | **Answered, November 30:** "this is the new model to use for the knight of light": Envoi's new Halcyon (the newer doll, in the paladin outfit, with a glow). The `knight` job is bringing it in for her fight in zone 3 | |
+| E10 | The knight of light's model | **Answered, November 30, and built (in `main` December 1):** "this is the new model to use for the knight of light": Envoi's new Halcyon (the newer doll, in the paladin outfit, with a glow). The smaller calls it left are in part G | |
 | E11 | **The fight camera: cut or glide, and how long it stays close** | It cuts in on whoever begins a move (0.9 s), shows the hit (0.8 s), then backs out. A cut, not a glide: a fast glide swings through whoever stands between | A glide (one switch, `FRAMING.cuts.into` in `game/battle/screen.js`); longer or shorter holds (two numbers beside it) |
 
 ### F. Who leads (new on November 30, from the `leader` job)
@@ -103,6 +103,21 @@ menu's Coven tab. The one who walked until now was **Io** (I had told you Kore; 
 | F6 | Kore's and Europa's steps | Quick and small, about 3 a second, so their feet do not slide. Io's run plays a little slower for the same reason | Slower steps that slide a little |
 | F7 | **Lines said to Io by name** while another witch leads (Nettie, Hilde, Marta, the Grey Hat, Halcyon; the clearest is Marta's "Io? Little Io? Look at you. You've got her walk.") | Unchanged. The same recording plays whoever leads, as the story brief says | Leave them (all four are there, only not drawn); or F1, which makes them fit |
 | F8 | The row's words ("Who leads", "Leading", "Lead", "Kore leads now.") | Stand-ins | Your words |
+
+### G. The knight of light (new on December 1, from the `knight` job)
+
+She now wears Envoi's new Halcyon in her fight in zone 3. The model is Envoi's as it is. These are the small calls
+made to put her in the fight.
+
+| | The call | What the game does now | The other choice |
+|---|---|---|---|
+| G1 | **How tall she is** | 1.65 m, the doll's own height. The stand-in was 2.11 m, so she is plainly smaller than before, and small on the screen from the resting camera (she stands about 10 m from the coven) | Made taller, for a knight who should loom |
+| G2 | **How she reads:** her armour is dark with a white tabard, with a pale outline and a bright light at her face. The story says "all light" | Envoi's model and glow as they are | A stronger glow or paler armour (new work on the model) |
+| G3 | When she is hit | She rocks back a little (made here). Envoi's model only changes her face, and the light hides her face | No rock back, as in Envoi |
+| G4 | When her fight stops (at 3/10 of her Life) | She turns, walks about 2 m off and fades into the dark over 3 s | Envoi's own: she walks on the spot |
+| G5 | How long her strikes are | Full length, 4.7 s (the stand-in's were 1.8 s), so her fight is a little longer | Cut short after the blow lands |
+| G6 | Her motions | Io's: the crescent cut for three spells, the raised sickle for Crescent Blades, a kneel for Lunar Mend, Io's hover when she comes. Her crescent cut shows Io's open spellbook in her left hand | Motions of her own (new work) |
+| G7 | **Halcyon on the land** (zone 3's road, zone 4's stair and ship, the Faire ending) | Unchanged: a tall pale light with no body in zone 3; the townsfolk body `fortune-teller` in a column of light in zone 4 and the ending | The new model there too: about 4.3 MB more on zone 4's page and the ending's page, and about half a day of work (she needs a small walker of her own) |
 
 ## The thirteen questions of November 18 (all answered)
 
