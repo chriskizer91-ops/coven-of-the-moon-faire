@@ -117,7 +117,7 @@ send Chris a set of builds.
   fights lab 278, zone 3 with the land 64; `zone-test` zone 3 25; `story-test` zone 3 64; `big-fights-test` zone 3
   (the knight's fight on the zone page, played to her stop and won, no page errors) 2; all 0 failed.
   `encounter-test --quick` zone 3: 36 good, 1 failed, and the one was the check's own timing (it forgot what the
-  page was told a moment too late). The hub fixed the check and ran it again: the re-run was under way as this was written.
+  page was told a moment too late). The hub fixed the check and ran it again on the same page: 37 good, 0 failed.
   `battle-balance` 49 of 51 (the same two old Envoi misses as before) and `encounter-balance` every target met:
   both the same as before the change.
 - **Not checked:** zones 1, 2 and 4 and the creature labs were built but not opened after `halcyon.js` came out
