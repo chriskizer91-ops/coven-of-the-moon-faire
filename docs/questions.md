@@ -85,7 +85,7 @@ kept. Each of these is yours to change.
 | E7 | When the fire breaks open into its final form | At the start of the final form's fight | At the end of the first form's fight |
 | E8 | How fine the fire is drawn | 21,104 triangles, as you approved it | 10,724, as Envoi's page of this fight used |
 | E9 | The card's words ("How strong is the fire?") | Stand-ins. The four names are Moon Faire's own | Your words |
-| E10 | **The knight of light.** She is the big foe of zone 3: the bright figure on the north road that the coven must stand against (the story calls her Halcyon). On November 25 you said "the knight model was being built". Today she wears a stand-in model, the old Halcyon from the first Envoi. The only finished new one in your four games is the new Halcyon in Envoi (the base doll in the paladin outfit, about 50,000 triangles, a glow) | The stand-in stays | **Yes:** bring Envoi's new Halcyon in for her (about half a day; about 6 MB more on zone 3's page, which has 4.9 MB of room, so something small must give). **No:** the stand-in stays, or tell me where another is |
+| E10 | The knight of light's model | **Answered, November 30:** "this is the new model to use for the knight of light": Envoi's new Halcyon (the newer doll, in the paladin outfit, with a glow). The `knight` job is bringing it in for her fight in zone 3 | |
 | E11 | **The fight camera: cut or glide, and how long it stays close** | It cuts in on whoever begins a move (0.9 s), shows the hit (0.8 s), then backs out. A cut, not a glide: a fast glide swings through whoever stands between | A glide (one switch, `FRAMING.cuts.into` in `game/battle/screen.js`); longer or shorter holds (two numbers beside it) |
 
 ### F. Who leads (new on November 30, from the `leader` job)

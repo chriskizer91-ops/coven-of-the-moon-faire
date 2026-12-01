@@ -31,8 +31,9 @@ The full older record stays in the old repos and is not copied here:
   - What it comes to: 377 fights in the whole game, about 10.1 hours of fighting (at 75 m it was 329 and 8.9). A
     meeting gives less in step, so the coven is the same level at each big fight. The woods round Wickhollow stay
     the kindest ground (about every 79 m), as zone 1's own file sets its shares.
-- **Chris asked "Which Knight for what?" (E10).** Still open. The hub asked again in plainer words: the knight of
-  light is the big foe on zone 3's north road (Halcyon); she wears a stand-in model.
+- **Chris, on the knight of light (E10), after the hub asked again in plainer words: "Yes this is the new model to
+  use for the knight of light: Envoi (the newer doll, in the paladin outfit, with a glow)."** **Stands.** The `knight`
+  job is bringing Envoi's new Halcyon in for her fight in zone 3 (started November 30).
 
 ## November 30, 2026, 17:41: Kore wears her veil and shawl on the land
 
